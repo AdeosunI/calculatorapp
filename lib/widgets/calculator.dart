@@ -61,6 +61,14 @@ class _CalculatorState extends State<Calculator> {
 
     if (result == double.infinity || result.isNaN) {
       clearText();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Undefined'),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          margin: EdgeInsets.only(top: 10, left: 10, right: 10),
+        ),
+      );
       return;
     }
 
